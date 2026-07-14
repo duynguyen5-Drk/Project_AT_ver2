@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09130f" />
+  <meta name="description" content="Rotor Assault: First Contact — game trực thăng 3D chơi trực tiếp trên trình duyệt." />
+  <title>Rotor Assault: First Contact</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Khu vực hiển thị game Rotor Assault"></canvas>
+
+    <div id="hud" class="hidden" aria-live="polite">
+      <div class="hud-panel status-panel">
+        <div class="label-row"><span>GIÁP</span><strong id="health-text">100</strong></div>
+        <div class="meter"><div id="health-fill" class="meter-fill health"></div></div>
+        <div class="stat-row"><span>ROCKET</span><strong id="rocket-text">12</strong></div>
+        <div class="stat-row"><span>ĐIỂM</span><strong id="score-text">000000</strong></div>
+      </div>
+
+      <div class="mission-panel">
+        <div class="mission-kicker">NHIỆM VỤ 01</div>
+        <div id="objective-text">Xuyên thủng tuyến phòng thủ</div>
+        <div class="meter progress-meter"><div id="progress-fill" class="meter-fill progress"></div></div>
+      </div>
+
+      <div id="boss-panel" class="hud-panel boss-panel hidden">
+        <div class="label-row"><span>PHÁO ĐÀI CHỈ HUY</span><strong id="boss-health-text">100%</strong></div>
+        <div class="meter"><div id="boss-health-fill" class="meter-fill boss"></div></div>
+      </div>
+    </div>
+
+    <div id="message-banner" class="message-banner hidden"></div>
+
+    <section id="menu" class="overlay active">
+      <div class="panel hero-panel">
+        <p class="eyebrow">TRÌNH DIỄN WEB 3D — MÀN 1</p>
+        <h1>ROTOR<br /><span>ASSAULT</span></h1>
+        <p class="subtitle">FIRST CONTACT</p>
+        <p class="briefing">
+          Lực lượng địch đã chiếm giữ thung lũng Black Ridge. Nhiệm vụ của m là lái trực thăng xuyên qua tuyến phòng không, phá hủy các đơn vị mặt đất và tiêu diệt pháo đài chỉ huy ở cuối màn.
+        </p>
+
+        <div class="controls-grid">
+          <div><kbd>WASD</kbd><span>Di chuyển</span></div>
+          <div><kbd>SPACE</kbd><span>Súng máy</span></div>
+          <div><kbd>R</kbd><span>Rocket</span></div>
+          <div><kbd>P</kbd><span>Tạm dừng</span></div>
+        </div>
+
+        <button id="start-button" class="primary-button">BẮT ĐẦU NHIỆM VỤ</button>
+        <p class="small-note">Khuyên dùng Chrome hoặc Edge trên máy tính. Game tải thư viện Three.js từ CDN.</p>
+      </div>
+    </section>
+
+    <section id="pause-overlay" class="overlay">
+      <div class="panel compact-panel">
+        <p class="eyebrow">TẠM DỪNG</p>
+        <h2>MISSION PAUSED</h2>
+        <button id="resume-button" class="primary-button">TIẾP TỤC</button>
+        <button id="restart-from-pause" class="secondary-button">CHƠI LẠI</button>
+      </div>
+    </section>
+
+    <section id="end-overlay" class="overlay">
+      <div class="panel compact-panel">
+        <p id="end-kicker" class="eyebrow">NHIỆM VỤ HOÀN THÀNH</p>
+        <h2 id="end-title">TARGET DESTROYED</h2>
+        <p id="end-description" class="briefing"></p>
+        <div class="result-score">ĐIỂM: <strong id="final-score">000000</strong></div>
+        <button id="restart-button" class="primary-button">CHƠI LẠI MÀN 1</button>
+      </div>
+    </section>
+
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Điều khiển cảm ứng">
+      <div class="touch-pad">
+        <button data-key="KeyW">▲</button>
+        <div><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div>
+      </div>
+      <div class="touch-actions">
+        <button data-key="Space">FIRE</button>
+        <button data-key="KeyR">RKT</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
